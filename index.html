@@ -359,6 +359,7 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
     </div>
   </div>
 </div>
+
 <div class="footer"><div class="wrap">NeuroReset by Darsim Labs · Cognitive Focus &amp; Deep Work OS</div></div>
 <div class="focus-lock-overlay" id="focusLockOverlay">
   <div class="eyebrow" data-i18n="flBadge">Anti-Quit Focus Corridor Active · Stake: 150 XP</div>
@@ -387,6 +388,7 @@ input.field{width:100%;padding:13px;border-radius:11px;border:1px solid var(--li
     <button class="btn emerald" id="activateCode" type="button" style="width:100%">Activate</button>
   </div>
 </div>
+
 <script>
 const $=s=>document.querySelector(s);
 let lang='en',qIdx=0,answers=[],score=72,timerSec=2700,timerInt=null,timerModeIdx=0,selDay=1,sessionElapsed=0,orbFocus=false,demoTab=0,swapMood=0,pbIdx=0,inCorridor=false;
@@ -481,6 +483,7 @@ heatEyebrow:'7-дневный пульс восстановления и фок�
 flBadge:'Коридор фокуса активен · Ставка: 150 XP',flWarn:'Защита вкладки включена. Досрочный выход сожжёт ставку 150 XP и сбросит прогресс сессии.',
 flDone:'✓ Завершить спринт и забрать +150 XP',flQuit:'Сдаться и выйти (-150 XP штраф)',
 mTitle:'Активация кабинета',mSub:'Введи код доступа (тестовый код: DARSIM27)',mBtn:'Активировать'
+}
 };
 const defaultSwaps=[
 ['15 pushups + splash cold water on face + 3 deep breaths','15 отжиманий + умыться холодной водой + 3 глубоких вдоха'],
@@ -532,6 +535,7 @@ const missions=[
 ];
 const cycleNames=[['Baseline Reset','Базовый детокс'],['Deep Output Sprint (Hard)','Спринт высокой отдачи (Усложнённый)'],['Monk Mode Protocol (Pro)','Режим монаха (Профи)'],['Mastery & Scale','Мастерство и масштаб']];
 const ranks=['Dopamine Novice','Focus Builder','Distraction Filter','Deep Work Sprinter','Flow Architect','Neuro Master'];
+
 function renderLandingExtras(){
   let d=landData[lang],st=$('#demoStage');
   if(demoTab===0){
@@ -580,6 +584,7 @@ function applyLang(){
   renderApp();
 }
 $('#langToggle').onclick=()=>{lang=lang==='en'?'ru':'en';applyLang()};
+
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0)}
 $('#startQuiz').onclick=()=>{qIdx=0;answers=[];showScreen('#sQuiz');renderQ()};
 function renderQ(){
@@ -637,11 +642,7 @@ $('#rateInput').value=localStorage.getItem('nr_rate')||'35';
 $('#rateInput').oninput=()=>{localStorage.setItem('nr_rate',$('#rateInput').value);renderApp()};
 function addWeekPulse(m){let wd=(new Date().getDay()+6)%7;weekMins[wd]=Math.max(0,weekMins[wd]+m);localStorage.setItem('nr_week',JSON.stringify(weekMins))}
 window.addEventListener('beforeunload',e=>{if(inCorridor){e.preventDefault();e.returnValue=''}});
-function calcRecovery(){
-  let c=Math.min(10,Math.max(1,Number($('#ciClarityIn').value||7)));
-  let rec=Math.round(c*5+($('#ciGoalDone').checked?20:0)+($('#ciNoPhone').checked?15:0)+($('#ciNoScroll').checked?15:0));
-  return Math.min(100,rec);
-}
+function calcRecovery(){let c=Math.min(10,Math.max(1,Number($('#ciClarityIn').value||7)));return Math.min(100,Math.round(c*5+($('#ciGoalDone').checked?20:0)+($('#ciNoPhone').checked?15:0)+($('#ciNoScroll').checked?15:0)))}
 ['#ciClarityIn','#ciGoalDone','#ciNoPhone','#ciNoScroll'].forEach(id=>$(id).onchange=()=>renderApp());
 document.querySelectorAll('#swapMoods .swap-pill').forEach(b=>b.onclick=()=>{document.querySelectorAll('#swapMoods .swap-pill').forEach(x=>x.classList.remove('active'));b.classList.add('active');swapMood=Number(b.dataset.mood);renderApp()});
 $('#addSwapBtn').onclick=()=>{let v=$('#customSwapIn').value.trim();if(!v)return;customSwaps.unshift(v);localStorage.setItem('nr_swaps',JSON.stringify(customSwaps.slice(0,10)));$('#customSwapIn').value='';renderApp()};
